@@ -21,6 +21,7 @@ Beyond code, I enjoy weapon arts, collecting certifications, cooking, volunteer 
 ## Certificates
 
 <div align="left">
+  <a href="https://cs50.harvard.edu/certificates/1351d83c-5599-4023-b9eb-a729d406dc39"><img src="certificates/cs50x_certificate.png" alt="Harvard CS50x: Introduction to Computer Science Certificate" width="150"/></a>
   <img src="certificates/sql_advanced_certificate_page-0001.jpg" alt="HackerRank SQL (Advanced) Certificate" width="150"/>
   <img src="certificates/problem_solving_intermediate%20certificate_page-0001.jpg" alt="HackerRank Problem Solving (Intermediate) Certificate" width="150"/>
   <img src="certificates/software_engineer_certificate_page-0001.jpg" alt="HackerRank Software Engineer Certificate" width="150"/>
