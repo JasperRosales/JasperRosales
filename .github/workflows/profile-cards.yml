@@ -1,0 +1,46 @@
+name: Profile cards and Commit Breaker
+
+# Rebuilds the README cards and the game from fresh GitHub numbers, then publishes them to GitHub Pages.
+on:
+  schedule:
+    - cron: "17 16 * * *" # 00:17 in Manila, every day
+  push:
+    branches: [main]
+    paths: ["scripts/**", "site/**", "assets/**", ".github/workflows/profile-cards.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build cards and game
+        run: node scripts/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
