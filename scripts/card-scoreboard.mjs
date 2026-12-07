@@ -1,5 +1,5 @@
-// Scoreboard card: GitHub rating chip, all-time ledger and contribution streaks.
-import { C, card, chip, day, num, plural } from "./svg.mjs";
+// Scoreboard card: GitHub rating gauge, all-time ledger and contribution streaks.
+import { C, card, gauge, day, num, plural } from "./svg.mjs";
 
 const W = 840;
 const H = 214;
@@ -23,13 +23,13 @@ const range = (s) => {
 export function scoreboardCard(data, rating, streak) {
   const top = Math.max(1, Math.round(rating.percentile));
   const css = [
-    `.h{font-size:13px;fill:${C.ivory3}}`,
-    `.l{font-size:14px;fill:${C.ivory2}}`,
-    `.v{font-size:15px;font-weight:600;fill:${C.ivory}}`,
-    `.big{font-size:50px;fill:${C.goldHi}}`,
-    `.unit{font-size:16px;fill:${C.ivory2}}`,
-    `.cap{font-size:14px;fill:${C.ivory2}}`,
-    `.sm{font-size:13px;fill:${C.ivory3}}`,
+    `.h{font-size:13px;fill:${C.white3}}`,
+    `.l{font-size:14px;fill:${C.white2}}`,
+    `.v{font-size:15px;font-weight:700}`,
+    `.big{font-size:50px;fill:${C.orange}}`,
+    `.unit{font-size:16px;fill:${C.white2}}`,
+    `.cap{font-size:14px;fill:${C.white2}}`,
+    `.sm{font-size:13px;fill:${C.white3}}`,
   ].join("");
 
   const since = new Date(data.createdAt).getUTCFullYear();
@@ -43,14 +43,7 @@ export function scoreboardCard(data, rating, streak) {
   const cur = streak.current;
   const curNote = cur.length ? range(cur) : "Starts with your next contribution";
 
-  const body = `${chip(122, 92, 60, {
-    body: C.ink,
-    insert: C.gold,
-    ring: C.gold,
-    text: C.goldHi,
-    label: rating.level,
-    size: rating.level.length > 1 ? 38 : 44,
-  })}
+  const body = `${gauge(122, 90, 56, 1 - rating.percentile / 100, rating.level, rating.level.length > 1 ? 36 : 42)}
 <text class="cap" x="122" y="180" text-anchor="middle">GitHub rating</text>
 <text class="sm" x="122" y="198" text-anchor="middle">Top ${top}% by the readme-stats formula</text>
 <line x1="246" x2="246" y1="28" y2="${H - 28}" stroke="${C.line}"/>
@@ -58,7 +51,7 @@ export function scoreboardCard(data, rating, streak) {
 ${ledger(rows, 272, 548, 70, 29)}
 <line x1="574" x2="574" y1="28" y2="${H - 28}" stroke="${C.line}"/>
 <text class="h" x="600" y="40">Current streak</text>
-<text x="600" y="96"><tspan class="d big">${num(cur.length)}</tspan><tspan class="unit" dx="8">${cur.length === 1 ? "day" : "days"}</tspan></text>
+<text x="600" y="96"><tspan class="b big">${num(cur.length)}</tspan><tspan class="unit" dx="8">${cur.length === 1 ? "day" : "days"}</tspan></text>
 <text class="sm" x="600" y="120">${curNote}</text>
 <text class="l" x="600" y="158">Longest: ${plural(streak.longest.length, ["day", "days"])}</text>
 <text class="sm" x="600" y="177">${range(streak.longest)}</text>

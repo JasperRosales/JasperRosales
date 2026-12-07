@@ -8,9 +8,8 @@ const START_SPEED = 360;
 const MAX_SPEED = 600;
 const KEY_SPEED = 640;
 const LIVES = 3;
-// Empty days are a faint lift of the felt, so they read the same anywhere on the lit table.
-const LEVEL = ["rgba(243,236,217,0.07)", "#5f4a1b", "#8f6d27", "#c9a24b", "#f4dd98"];
-const FLASH = "#fffaf0";
+const LEVEL = ["#1a1a1a", "#4a2309", "#8f420c", "#e0650f", "#ff9a45"];
+const FLASH = "#ffffff";
 const BEST_KEY = "commit-breaker-best";
 
 const $ = (id) => document.getElementById(id);
@@ -38,7 +37,6 @@ let best = Number(localStorage.getItem(BEST_KEY)) || 0;
 let pointerX = null;
 let particles = [];
 let last = 0;
-let felt;
 const held = new Set();
 
 /* ---------- state ---------- */
@@ -120,9 +118,9 @@ function updateHud() {
   ui.lives.setAttribute("aria-label", `${lives} ${lives === 1 ? "life" : "lives"} left`);
   ui.lives.replaceChildren(
     ...Array.from({ length: LIVES }, (_, i) => {
-      const chip = document.createElement("span");
-      if (i >= lives) chip.className = "lost";
-      return chip;
+      const ball = document.createElement("span");
+      if (i >= lives) ball.className = "lost";
+      return ball;
     }),
   );
 }
@@ -196,9 +194,6 @@ function resize() {
   canvas.height = Math.round(((rect.width * H) / WIDTH) * dpr);
   const s = canvas.width / WIDTH;
   ctx.setTransform(s, 0, 0, s, 0, 0);
-  felt = ctx.createRadialGradient(WIDTH / 2, H * 0.6, 40, WIDTH / 2, H * 0.6, WIDTH * 0.7);
-  felt.addColorStop(0, "#0d5038");
-  felt.addColorStop(1, "#062a1e");
 }
 
 function roundRect(x, y, w, h, r) {
@@ -209,11 +204,11 @@ function roundRect(x, y, w, h, r) {
 }
 
 function draw(now) {
-  ctx.fillStyle = felt;
+  ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, WIDTH, H);
 
-  ctx.fillStyle = "rgba(243,236,217,0.6)";
-  ctx.font = '11px "CB Text", system-ui, sans-serif';
+  ctx.fillStyle = "rgba(255,255,255,0.58)";
+  ctx.font = '11px "Figtree", system-ui, sans-serif';
   for (const m of months) ctx.fillText(m.text, m.x, GRID_TOP - 11);
 
   for (const c of world.cells) {
@@ -229,7 +224,7 @@ function draw(now) {
   ctx.globalAlpha = 1;
 
   const { paddle: p, ball: b } = world;
-  ctx.fillStyle = "#f3ecd9";
+  ctx.fillStyle = "#fff";
   roundRect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h, p.h / 2);
   ctx.fillStyle = FLASH;
   ctx.beginPath();
@@ -272,7 +267,7 @@ async function start() {
   $("who").textContent = data.name.split(" ")[0];
   $("back").href = `https://github.com/${data.login}`;
   ui.total.textContent = fmt.format(data.total);
-  await document.fonts.load('11px "CB Text"').catch(() => {});
+  await document.fonts.load('11px "Figtree"').catch(() => {});
   reset();
   resize();
   new ResizeObserver(resize).observe(canvas);

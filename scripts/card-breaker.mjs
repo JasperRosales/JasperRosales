@@ -94,10 +94,10 @@ export function breakerCard(data) {
     `.ball{transform:translate(${r1(sim.ballKeys[0][1])}px,${r1(sim.ballKeys[0][2])}px);animation-name:ball;animation-timing-function:linear}`,
     `.paddle{transform:translate(${r1(sim.paddleKeys[0][1])}px,0);animation-name:paddle;animation-timing-function:linear}`,
     `.veil{opacity:0;animation-name:veil;animation-timing-function:linear}`,
-    `.m{font-size:11px;fill:${C.ivory3}}`,
-    `.t{font-size:23px;fill:${C.goldHi}}`,
-    `.s{font-size:13px;fill:${C.ivory2}}`,
-    `.f{font-size:12px;fill:${C.ivory3}}`,
+    `.m{font-size:11px;fill:${C.white3}}`,
+    `.t{font-size:22px}`,
+    `.s{font-size:13px;fill:${C.white2}}`,
+    `.f{font-size:12px;fill:${C.white3}}`,
     keyframes("ball", sim.ballKeys, T, (x, y) => `transform:translate(${r1(x)}px,${r1(y)}px)`),
     keyframes("paddle", sim.paddleKeys, T, (x) => `transform:translate(${r1(x)}px,0)`),
     `@keyframes veil{0%{opacity:1}${pct(0.45)}%{opacity:0}${pct(sim.end + HOLD)}%{opacity:0}100%{opacity:1}}`,
@@ -124,15 +124,15 @@ export function breakerCard(data) {
     .map((m) => `<text class="m" x="${m.x}" y="${GRID_TOP - 9}">${m.text}</text>`)
     .join("");
   const half = sim.world.paddle.w / 2;
-  const body = `<text class="d t" x="24" y="42">Commit Breaker</text>
+  const body = `<text class="b t" x="24" y="42">Commit Breaker</text>
 <text class="s" x="${W - 42}" y="40" text-anchor="end">Click to play</text>
-<path d="M${W - 34} 30.5 L${W - 24} 36 L${W - 34} 41.5 Z" fill="${C.gold}"/>
+<path d="M${W - 34} 30.5 L${W - 24} 36 L${W - 34} 41.5 Z" fill="${C.orange}"/>
 ${months}
 ${cells}
-<rect class="a paddle" x="${-half}" y="${PADDLE_Y - 3.5}" width="${half * 2}" height="7" rx="3.5" fill="${C.ivory}"/>
+<rect class="a paddle" x="${-half}" y="${PADDLE_Y - 3.5}" width="${half * 2}" height="7" rx="3.5" fill="${C.white}"/>
 <circle class="a ball" r="4" fill="${FLASH}"/>
 <text class="f" x="24" y="${H - 14}">${num(total)} contributions in the last year, one brick per day</text>
-<rect class="a veil" x="1" y="56" width="${W - 2}" height="${H - 57}" fill="${C.table}"/>`;
+<rect class="a veil" x="1" y="56" width="${W - 2}" height="${H - 57}" fill="${C.bg}"/>`;
 
   return card({
     width: W,

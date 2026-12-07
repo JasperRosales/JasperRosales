@@ -1,28 +1,18 @@
 @font-face {
-  font-family: "CB Display";
-  src: url(fonts/cb-display-700.woff2) format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "CB Text";
-  src: url(fonts/cb-text.woff2) format("woff2");
+  font-family: "Figtree";
+  src: url(fonts/figtree.woff2) format("woff2");
   font-weight: 300 900;
   font-display: swap;
 }
 
 :root {
-  --page: #03180f;
-  --table: #062a1e;
-  --line: #15684a;
-  --gold: #d8b45a;
-  --gold-hi: #f4dd98;
-  --gold-lo: #8c6a22;
-  --ivory: #f3ecd9;
-  --ivory-2: rgba(243, 236, 217, 0.78);
-  --ivory-3: rgba(243, 236, 217, 0.62);
-  --ink: #15110d;
-  --red: #b3202a;
+  --bg: #000000;
+  --line: #2a2a2a;
+  --white: #ffffff;
+  --white-2: rgba(255, 255, 255, 0.74);
+  --white-3: rgba(255, 255, 255, 0.58);
+  --orange: #ff7a1a;
+  --orange-hi: #ff9a45;
   color-scheme: dark;
 }
 
@@ -31,9 +21,9 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--page);
-  color: var(--ivory);
-  font: 400 1rem/1.55 "CB Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  font: 400 1rem/1.55 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 main {
@@ -52,39 +42,34 @@ main {
 
 h1 {
   margin: 0;
-  font: 700 clamp(2.25rem, 6vw, 3.5rem)/1.05 "CB Display", Georgia, serif;
-  color: var(--gold-hi);
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
-a { color: var(--ivory-2); text-underline-offset: 3px; }
-a:hover { color: var(--gold-hi); }
+a { color: var(--white-2); text-underline-offset: 3px; }
+a:hover { color: var(--orange-hi); }
 
 .lede {
   margin: 0.75rem 0 1.5rem;
   max-width: 60ch;
-  color: var(--ivory-2);
+  color: var(--white-2);
   font-size: 1.0625rem;
 }
 
-/* The board sits in a wooden rail, like the felt of a card table. */
-.table {
-  position: relative;
-  padding: 12px;
-  border-radius: 22px;
-  background: linear-gradient(#3b2513, #1f1309);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 48px -24px rgba(0, 0, 0, 0.9);
-}
+.board { position: relative; }
 
 canvas {
   display: block;
   width: 100%;
   aspect-ratio: 840 / 470;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--gold-lo);
   touch-action: none;
 }
 canvas:focus { outline: none; }
-canvas:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 5px; }
+canvas:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
 
 .overlay {
   position: absolute;
@@ -99,24 +84,24 @@ canvas:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 5px; }
   gap: 0.8rem;
   padding: 1rem 1.25rem;
   text-align: center;
-  background: rgba(6, 42, 30, 0.92);
+  background: rgba(0, 0, 0, 0.9);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
 }
 .overlay[hidden] { display: none; }
 .overlay p { margin: 0; }
 
 button {
-  font: 600 1rem/1 "CB Text", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--gold);
+  font: 700 1rem/1 "Figtree", system-ui, sans-serif;
+  color: #000;
+  background: var(--orange);
   border: 0;
   border-radius: 999px;
   padding: 0.7rem 1.3rem;
   cursor: pointer;
 }
-button:hover { background: var(--gold-hi); }
-button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+button:hover { background: var(--orange-hi); }
+button:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 
 .hud {
   display: flex;
@@ -126,27 +111,24 @@ button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
   gap: 0.5rem 2rem;
   margin-top: 1.1rem;
   font-size: 1.0625rem;
-  color: var(--ivory-2);
+  color: var(--white-2);
 }
 .hud p { margin: 0; }
-.hud strong { color: var(--gold-hi); font-weight: 700; font-variant-numeric: tabular-nums; }
+.hud strong { color: var(--orange); font-weight: 800; font-variant-numeric: tabular-nums; }
 
-/* Lives are red casino chips. */
-.lives { display: flex; gap: 8px; min-height: 20px; }
+/* Lives are spare balls. */
+.lives { display: flex; gap: 8px; min-height: 14px; }
 .lives span {
-  width: 20px;
-  height: 20px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: var(--red);
-  border: 2px dashed #f7f1e2;
-  box-shadow: 0 0 0 2px var(--red);
+  background: var(--white);
 }
-.lives span.lost { opacity: 0.18; }
+.lives span.lost { background: var(--line); }
 
-.help { margin: 0.6rem 0 0; color: var(--ivory-3); font-size: 0.9375rem; }
+.help { margin: 0.6rem 0 0; color: var(--white-3); font-size: 0.9375rem; }
 
 @media (max-width: 560px) {
-  .table { padding: 6px; border-radius: 14px; }
   canvas { border-radius: 9px; }
   .overlay { bottom: 14%; padding: 0.7rem 0.9rem; gap: 0.6rem; font-size: 0.9375rem; }
   button { padding: 0.6rem 1.1rem; }
