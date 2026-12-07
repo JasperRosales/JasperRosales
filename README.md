@@ -18,17 +18,17 @@ Beyond code, I enjoy weapon arts, collecting certifications, cooking, volunteer 
 
 </div>
 
-## Commit Breaker
-
-<a href="https://jasperrosales.github.io/JasperRosales/"><img src="https://jasperrosales.github.io/JasperRosales/cards/breaker.svg" alt="Commit Breaker: a brick-breaker game playing itself on my contribution graph. Click to play it." width="100%"/></a>
-
-Every brick is a day from my last year on GitHub, and busier days take more hits. [Play it yourself](https://jasperrosales.github.io/JasperRosales/).
-
 ## GitHub Stats
 
 <img src="https://jasperrosales.github.io/JasperRosales/cards/scoreboard.svg" alt="GitHub rating, all-time stats and contribution streaks" width="100%"/>
 
 <img src="https://jasperrosales.github.io/JasperRosales/cards/trophies.svg" alt="GitHub trophies" width="100%"/>
+
+## Commit Breaker
+
+<a href="https://jasperrosales.github.io/JasperRosales/"><img src="https://jasperrosales.github.io/JasperRosales/cards/breaker.svg" alt="Commit Breaker: a brick-breaker game playing itself on my contribution graph. Click to play it." width="100%"/></a>
+
+Every brick is a day from my last year on GitHub, and busier days take more hits. [Play it yourself](https://jasperrosales.github.io/JasperRosales/).
 
 ## Certificates
 
